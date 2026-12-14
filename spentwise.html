@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Expense Tracker</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2><i class="fa-solid fa-wallet"></i> SpendWise</h2>
+
+        <ul>
+            <li class="active">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </li>
+
+            <li>
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                Transactions
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-pie"></i>
+                Categories
+            </li>
+
+            <li>
+                <i class="fa-solid fa-bullseye"></i>
+                Budgets
+            </li>
+
+            <li>
+                <i class="fa-solid fa-piggy-bank"></i>
+                Savings
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-gear"></i> Settings
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <!-- Header -->
+
+        <header>
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-bell"></i>
+                <span>👤 My Account</span>
+            </div>
+
+        </header>
+
+
+        <!-- Summary Cards -->
+
+        <section class="summary">
+
+            <div class="card balance">
+                <p>Total Balance</p>
+                <h2>₹25,000</h2>
+                <span><i class="fa-solid fa-wallet"></i> Available Balance</span>
+            </div>
+
+            <div class="card income">
+                <p>Total Income</p>
+                <h2>₹40,000</h2>
+                <span><i class="fa-solid fa-arrow-up"></i> Money Received</span>
+            </div>
+
+            <div class="card expense">
+                <p>Total Expenses</p>
+                <h2>₹15,000</h2>
+                <span><i class="fa-solid fa-arrow-down"></i> Money Spent</span>
+            </div>
+
+            <div class="card savings">
+                <p>Total Savings</p>
+                <h2>₹10,000</h2>
+                <span><i class="fa-solid fa-piggy-bank"></i> Your Savings</span>
+            </div>
+
+        </section>
+
+
+        <!-- Add Transaction -->
+
+        <section class="transaction-section">
+
+            <h2>Add New Transaction</h2>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+
+                    <label>Transaction Title</label>
+                    <input type="text"
+                    id="title"
+                    placeholder="Enter transaction name"
+                    required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Amount (₹)</label>
+                    <input type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Transaction Type</label>
+
+                    <select id="type" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Shopping</option>
+                        <option>Education</option>
+                        <option>Entertainment</option>
+                        <option>Salary</option>
+                        <option>Other</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Date</label>
+
+                    <input type="date"
+                    id="date"
+                    required>
+
+                </div>
+
+                <button type="submit">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Transaction History -->
+
+        <section class="history">
+
+            <h2>Recent Transactions</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Transaction</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList">
+
+                    <tr>
+                        <td>Monthly Salary</td>
+                        <td>Salary</td>
+                        <td>01-12-2026</td>
+                        <td class="positive">Income</td>
+                        <td class="positive">+₹30,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Grocery Shopping</td>
+                        <td>Food</td>
+                        <td>05-12-2026</td>
+                        <td class="negative">Expense</td>
+                        <td class="negative">-₹2,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bus Travel</td>
+                        <td>Travel</td>
+                        <td>08-12-2026</td>
+                        <td class="negative">Expense</td>
+                        <td class="negative">-₹500</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- Budget Section -->
+
+        <section class="budget">
+
+            <h2>Monthly Budget</h2>
+
+            <div class="budget-info">
+                <span>Monthly Spending</span>
+                <strong>₹15,000 / ₹25,000</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+
+            <p>60% of your monthly budget used.</p>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+            <p>© 2026 SpendWise. Manage your money wisely!</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
