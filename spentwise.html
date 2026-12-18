@@ -1,280 +1,185 @@
-
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise - Expense Tracker</title>
 
-    <title>SpendWise | Expense Tracker</title>
-
-    <!-- External CSS -->
     <link rel="stylesheet" href="spentwise.css">
 
-    <!-- Icons -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <script src="spentwise.js"></script>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
+<div class="app-container">
 
-    <div class="sidebar">
+    <!-- HEADER -->
+    <header class="header">
+        <h1>💰 SpendWise</h1>
+        <p>Smart Money Management</p>
+    </header>
 
-        <h2><i class="fa-solid fa-wallet"></i> SpendWise</h2>
+    <!-- UPDATE MENU -->
+    <div class="menu-area">
+        <button class="menu-button" id="menuButton">
+            ☰ Update Transaction
+        </button>
 
-        <ul>
-            <li class="active">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </li>
+        <div class="dropdown" id="transactionMenu">
+            <button onclick="openPage('bank')">🏦 Bank Transactions</button>
+            <button onclick="openPage('cash')">💵 Cash Transactions</button>
+        </div>
+    </div>
 
-            <li>
-                <i class="fa-solid fa-arrow-right-arrow-left"></i>
-                Transactions
-            </li>
+</div>
 
-            <li>
-                <i class="fa-solid fa-chart-pie"></i>
-                Categories
-            </li>
+    <!-- DASHBOARD -->
+    <main id="dashboardPage">
 
-            <li>
-                <i class="fa-solid fa-bullseye"></i>
-                Budgets
-            </li>
+        <!-- BALANCE -->
+        <section class="balance-card">
+            <p>Total Current Balance</p>
+            <h2 id="totalBalance">₹0.00</h2>
+            <span>💳 Your overall available balance</span>
+        </section>
 
-            <li>
-                <i class="fa-solid fa-piggy-bank"></i>
-                Savings
-            </li>
+        <!-- RECENT TRANSACTIONS -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Recent Transfers</h2>
+                <span>Last 5 transactions</span>
+            </div>
 
-            <li>
-                <i class="fa-solid fa-chart-line"></i>
-                Reports
-            </li>
-        </ul>
+            <div id="recentTransactions" class="transaction-list">
+                <p class="empty">No transactions yet.</p>
+            </div>
+        </section>
 
-        <div class="sidebar-bottom">
-            <i class="fa-solid fa-gear"></i> Settings
+        <!-- ALL TRANSACTIONS -->
+        <section class="section history-section">
+
+            <button id="allTransactionsButton" class="primary-button">
+                📋 All Transactions
+            </button>
+
+            <div id="historyContainer" class="hidden">
+
+                <div class="month-navigation">
+                    <button id="previousMonth" class="nav-button">‹</button>
+                    <h3 id="monthTitle">Current Month</h3>
+                    <button id="nextMonth" class="nav-button hidden">›</button>
+                </div>
+
+                <div id="monthlyTransactions" class="transaction-list">
+                </div>
+
+                <p id="monthTotal" class="month-total"></p>
+
+            </div>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="section charts-section">
+
+            <div class="section-heading">
+                <h2>📊 Financial Analytics</h2>
+                <span>Overall transaction analysis</span>
+            </div>
+
+            <div class="chart-card">
+                <h3>Bank vs Cash Transactions</h3>
+                <canvas id="methodChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Income vs Expenditure</h3>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BANK / CASH PAGE -->
+    <main id="transactionPage" class="hidden">
+
+        <button class="back-button" onclick="goHome()">← Back to Dashboard</button>
+
+        <div class="page-heading">
+            <h2 id="pageTitle">Bank Transactions</h2>
+            <p>Manage and monitor your transactions</p>
         </div>
 
-    </div>
+        <button id="newUpdateButton" class="primary-button">
+            + New Update
+        </button>
 
+        <!-- INCOME / EXPENSE OPTIONS -->
+        <div id="typeOptions" class="type-options hidden">
+            <button class="income-option" onclick="showForm('income')">
+                + Income
+            </button>
 
-    <!-- Main Content -->
+            <button class="expense-option" onclick="showForm('expense')">
+                − Expenses
+            </button>
+        </div>
 
-    <div class="main-content">
+        <!-- TRANSACTION FORM -->
+        <form id="transactionForm" class="form-card hidden">
 
-        <!-- Header -->
+            <h3 id="formTitle">New Income</h3>
 
-        <header>
+            <input type="hidden" id="transactionType">
 
-            <div>
-                <h1>Dashboard</h1>
-                <p>Welcome back! Here's your financial overview.</p>
+            <label for="transactionDate">Transaction Date</label>
+            <input type="date" id="transactionDate" required>
+
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount"
+                   min="1" step="0.01"
+                   placeholder="Enter amount"
+                   required>
+
+            <label id="personLabel" for="personName">From:</label>
+            <input type="text" id="personName"
+                   placeholder="Enter name"
+                   required>
+
+            <label for="purpose">Purpose (Optional)</label>
+            <input type="text" id="purpose"
+                   placeholder="Enter purpose">
+
+            <button type="submit" class="primary-button">
+                Update Transaction
+            </button>
+
+            <button type="button" id="cancelForm" class="cancel-button">
+                Cancel
+            </button>
+
+        </form>
+
+        <!-- LATEST 10 TRANSACTIONS -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Transaction History</h2>
+                <span>Latest 10 transactions</span>
             </div>
 
-            <div class="profile">
-                <i class="fa-solid fa-bell"></i>
-                <span>👤 My Account</span>
+            <div id="categoryTransactions" class="transaction-list">
             </div>
-
-        </header>
-
-
-        <!-- Summary Cards -->
-
-        <section class="summary">
-
-            <div class="card balance">
-                <p>Total Balance</p>
-                <h2>₹25,000</h2>
-                <span><i class="fa-solid fa-wallet"></i> Available Balance</span>
-            </div>
-
-            <div class="card income">
-                <p>Total Income</p>
-                <h2>₹40,000</h2>
-                <span><i class="fa-solid fa-arrow-up"></i> Money Received</span>
-            </div>
-
-            <div class="card expense">
-                <p>Total Expenses</p>
-                <h2>₹15,000</h2>
-                <span><i class="fa-solid fa-arrow-down"></i> Money Spent</span>
-            </div>
-
-            <div class="card savings">
-                <p>Total Savings</p>
-                <h2>₹10,000</h2>
-                <span><i class="fa-solid fa-piggy-bank"></i> Your Savings</span>
-            </div>
-
         </section>
 
+    </main>
 
-        <!-- Add Transaction -->
+</div>
 
-        <section class="transaction-section">
-
-            <h2>Add New Transaction</h2>
-
-            <form id="transactionForm">
-
-                <div class="form-group">
-
-                    <label>Transaction Title</label>
-                    <input type="text"
-                    id="title"
-                    placeholder="Enter transaction name"
-                    required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Amount (₹)</label>
-                    <input type="number"
-                    id="amount"
-                    placeholder="Enter amount"
-                    min="0.01"
-                    step="0.01"
-                    required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Transaction Type</label>
-
-                    <select id="type" required>
-                        <option value="">Select Type</option>
-                        <option value="income">Income</option>
-                        <option value="expense">Expense</option>
-                    </select>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Category</label>
-
-                    <select id="category" required>
-                        <option value="">Select Category</option>
-                        <option>Food</option>
-                        <option>Travel</option>
-                        <option>Shopping</option>
-                        <option>Education</option>
-                        <option>Entertainment</option>
-                        <option>Salary</option>
-                        <option>Other</option>
-                    </select>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Date</label>
-
-                    <input type="date"
-                    id="date"
-                    required>
-
-                </div>
-
-                <button type="submit">
-                    <i class="fa-solid fa-plus"></i>
-                    Add Transaction
-                </button>
-
-            </form>
-
-        </section>
-
-
-        <!-- Transaction History -->
-
-        <section class="history">
-
-            <h2>Recent Transactions</h2>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Transaction</th>
-                        <th>Category</th>
-                        <th>Date</th>
-                        <th>Type</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
-
-                <tbody id="transactionList">
-
-                    <tr>
-                        <td>Monthly Salary</td>
-                        <td>Salary</td>
-                        <td>01-12-2026</td>
-                        <td class="positive">Income</td>
-                        <td class="positive">+₹30,000</td>
-                    </tr>
-
-                    <tr>
-                        <td>Grocery Shopping</td>
-                        <td>Food</td>
-                        <td>05-12-2026</td>
-                        <td class="negative">Expense</td>
-                        <td class="negative">-₹2,000</td>
-                    </tr>
-
-                    <tr>
-                        <td>Bus Travel</td>
-                        <td>Travel</td>
-                        <td>08-12-2026</td>
-                        <td class="negative">Expense</td>
-                        <td class="negative">-₹500</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
-
-
-        <!-- Budget Section -->
-
-        <section class="budget">
-
-            <h2>Monthly Budget</h2>
-
-            <div class="budget-info">
-                <span>Monthly Spending</span>
-                <strong>₹15,000 / ₹25,000</strong>
-            </div>
-
-            <div class="progress-bar">
-                <div class="progress"></div>
-            </div>
-
-            <p>60% of your monthly budget used.</p>
-
-        </section>
-
-
-        <!-- Footer -->
-
-        <footer>
-            <p>© 2026 SpendWise. Manage your money wisely!</p>
-        </footer>
-
-    </div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
-
 </html>
