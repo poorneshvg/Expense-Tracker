@@ -363,15 +363,9 @@ nextMonth.addEventListener("click", () => {
 // UPDATE TRANSACTION MENU
 // ========================================
 
-
-// CLOSE MENU WHEN CLICKING OUTSIDE
-
-document.addEventListener("click", event => {
-
-    if (!event.target.closest(".menu-area")) {
-        transactionMenu.classList.remove("active");
-    }
-
+menuButton.addEventListener("click",function()
+{
+    transactionMenu.classList.toggle("active");
 });
 
 
@@ -812,7 +806,11 @@ function updateCharts() {
                         borderColor: "#38e69b",
                         backgroundColor: "#38e69b",
                         tension: 0.3,
-                        spanGaps: false
+                        showLine: true,
+                        spanGaps: true,
+                        borderwidth: 3,
+
+
                     },
 
                     {
@@ -821,7 +819,10 @@ function updateCharts() {
                         borderColor: "#ff637c",
                         backgroundColor: "#ff637c",
                         tension: 0.3,
-                        spanGaps: false
+                        spanGaps: true,
+                        showLine: true,
+                        borderwidth: 3,
+
                     }
 
                 ]

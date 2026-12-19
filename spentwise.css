@@ -54,6 +54,7 @@ button {
     margin-top: 8px;
     font-size: 13px;
     letter-spacing: 2px;
+    
 }
 
 /* MENU */
@@ -71,6 +72,7 @@ button {
     border-radius: 12px;
     font-weight: 600;
     box-shadow: 0 5px 20px #00000035;
+    
 }
 
 .menu-button:hover {
@@ -448,4 +450,79 @@ button {
 
 .dropdown.active {
     display: block;
+}
+
+
+/* CENTRE FINANCIAL ANALYTICS */
+
+.charts-section {
+    width: 90%;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.chart-card {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.chart-card canvas {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    margin: auto;
+}
+/* SpendWise header */
+header {
+    text-align: center;
+    padding: 28px 16px 18px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #f4f9ff;
+    text-shadow: 0 0 20px rgba(96, 190, 255, 0.55);
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #b9d9ff;
+}
+
+/* Balance card */
+.balance-card {
+    width: 90%;
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 16px auto 28px;
+    padding: 24px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    background: linear-gradient(120deg, #008fd5, #4655cf, #783fc4);
+    box-shadow: 0 12px 30px rgba(0, 12, 50, 0.3);
+}
+.brand-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #f4f9ff;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+}
+
+.money-icon {
+    display: inline-flex;
+    filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.6));
 }
